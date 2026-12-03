@@ -1,13 +1,15 @@
-import os
+"""Write the final boss name to the entry file."""
 
-ENTRY = "Mother of Endings"
+from pathlib import Path
+
+BOSS_NAME = "Skarath Orphanmaker"
+OUTPUT_PATH = Path("/output/entry.txt")
 
 
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
-        f.write(ENTRY)
+def write_entry() -> None:
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_bytes(BOSS_NAME.encode("utf-8"))
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
